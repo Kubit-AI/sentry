@@ -74,7 +74,7 @@ jobs:
         working-directory: .
         run: |
           set -euo pipefail
-          npm install -g npm@latest
+          npm install -g npm@11.21.3
           npm --version
 
       - name: Resolve and validate version, pick npm dist-tag
@@ -106,7 +106,7 @@ jobs:
           echo "Current version in package.json: $CUR_VERSION"
           echo "Proposed version:                $FULL_VERSION (release_type=$RELEASE_TYPE, dist-tag=$DIST_TAG)"
 
-          if ! npx --yes semver --include-prerelease -r ">$CUR_VERSION" "$FULL_VERSION" >/dev/null 2>&1; then
+          if ! npx --yes semver@7.8.6 --include-prerelease -r ">$CUR_VERSION" "$FULL_VERSION" >/dev/null 2>&1; then
             echo "Refusing to release: proposed $FULL_VERSION is not greater than current $CUR_VERSION."
             exit 1
           fi
